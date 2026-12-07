@@ -51,13 +51,14 @@ For an **A0 Portrait** (`841 x 1189 mm`) poster viewed at `1.0–2.0 m` distance
 
 ---
 
-## 4. Spatial Fill & Anti-Void Checklist
+## 4. Inside-Out Box Sizing (`>= 80%` Fill Rule)
 
-Before shipping any layout, eliminate these four recurring defects:
-1. **Half-empty section boxes**: Adjust prose hierarchy, enlarge genuine data plots 1:1, or compact container height cleanly to match natural content depth—never stuff empty air or filler words.
+Size **every outer section box AND every inner sub-card, quadrant, or footer from its real content outward** rather than drawing oversized rectangles and hoping text fills them:
+
+1. **Eliminate half-empty containers (`> 15 mm` / `> 20%` void = hard fail)**: Whenever an outer section, footer, or inner sub-card has blank space below text, apply in priority order: (a) shrink the container height and reallocate saved mm to 1:1 figures or tables, (b) expand terse 2-line blurbs into concrete checkable technical criteria or verified empirical bounds (zero fluff), or (c) harmonize sibling font sizes (`21–26 pt`) across left/right columns.
 2. **Center moats inside wide flow cards**: When a flowchart card spans half the poster width, avoid placing a short left title and short right equation separated by blank whitespace; instead use a balanced two-row layout (title + spec subtitle above, full-width centered output pill below).
 3. **Cramped bridge gaps**: Reserve `10–14 mm` below prominent full-width interface bars before branching arrows split downward, preventing `+ state` labels from squishing.
-4. **Border kisses & ragged sibling bottoms**: Leave `6–10 mm` bottom padding inside every white container and `13–15 mm` outer page safety margin. Align sibling columns (`Left 2A` vs `Right 2B`, `Conclusions` vs `References`) to matching bottom coordinates.
+4. **Border kisses & ragged sibling bottoms**: Leave `6–10 mm` bottom padding inside every white container and `13–15 mm` outer page safety margin. Align sibling columns (`Left` vs `Right`, `Conclusions` vs `References`) to matching bottom coordinates within `~3 mm`.
 
 ---
 

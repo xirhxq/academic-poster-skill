@@ -48,13 +48,13 @@ Construct standalone plots directly at the physical aspect ratio of their target
 **Completion gate**: Every vector plot matches its target frame aspect ratio within 10% and shares identical typography and encoding across the entire poster.
 
 ### Phase 3 — Spatial Fill Balance & Micro-Typography
-Achieve crisp academic density ("fill each box evenly without padding fluff") using typography scale, plot proportions, and tight framing rather than filler prose:
-- Align bottom baselines across adjacent columns, keeping 6–10 mm uniform internal breathing margins (eliminate half-empty lower voids, middle moats inside flow cards, and text touching outer borders).
+Achieve >= 80% active visual fill across **every outer section box and every inner sub-card, quadrant, and footer** ("size containers from real content outward, never leave blank lower halves"):
+- Size every box, sub-card, and footer around its real content height with uniform `6–10 mm` internal margins and matching adjacent column bottoms. Whenever a box or sub-card shows `> 15 mm` or `> 20%` dead lower whitespace, fix it without filler prose using three ordered remedies: (1) tighten the box height and give freed height to 1:1 figures or tables, (2) replace vague 2-line blurbs with concrete technical checklists or exact metrics, or (3) harmonize type sizes across sibling columns.
 - Remove non-mathematical parenthetical clutter from prose, captions, table headers, and axis labels (write `Time, s` instead of `Time (s)`; reserve parentheses for mathematical function calls).
 - Wrap short inline equations and multi-part expressions in `\mbox{...}` so symbols and signs never split across lines, eliminate trailing single-word orphan lines, and apply full-row shading cleanly in tables.
 - Detailed typography ladders (A0/A1 font sizes) and LaTeX table traps live in [layout-and-composition.md](references/layout-and-composition.md).
 
-**Completion gate**: Adjacent columns align within ~3 mm at their bottoms, zero trailing orphan words remain, and prose/captions/axes contain zero non-math parentheses.
+**Completion gate**: Every box and inner sub-card meets >= 80% fill with <= 15 mm lower whitespace, adjacent columns align within ~3 mm at their bottoms, zero trailing orphan words remain, and prose/captions/axes contain zero non-math parentheses.
 
 ### Phase 4 — Automated Print Gate, Multi-Angle Review & Mandatory Pixel QA
 Exit code `0` from LaTeX proves compilation only—never visual quality. Every finished poster must pass both automated checks and mandatory pixel inspection using [audit_poster_pdf.py](scripts/audit_poster_pdf.py) and [review-and-print-qa.md](references/review-and-print-qa.md):
@@ -69,7 +69,7 @@ Exit code `0` from LaTeX proves compilation only—never visual quality. Every f
      --check-parens
    ```
    Hard pass requirements: single page matching target paper dimensions, `0` missing characters, `0` Overfull hboxes, 100% embedded subset fonts, `0` Type-3 bitmap fonts, and non-math parentheses resolved.
-3. **Mandatory pixel inspection**: Visually inspect the rendered full preview AND every zoomed horizontal strip PNG produced by `audit_poster_pdf.py`. Hunt for edge touches, cramped bridge gaps, colliding plot labels, blurry figures, and vertical voids.
+3. **Mandatory pixel inspection**: Visually inspect the rendered full preview AND every zoomed horizontal strip PNG produced by `audit_poster_pdf.py`. Treat any `> 15 mm` or `> 20%` blank void inside an outer section, footer, or inner sub-card—as well as edge touches, cramped bridge gaps, colliding labels, or blurry figures—as a **hard pixel-QA failure** requiring another polish pass.
 4. **Four-angle critique loop**: Re-examine the rendered image sequentially as (a) Visual Designer, (b) Domain Reviewer verifying equations/units/claims against source data, (c) Unattended Conference Reader at 1.5 m distance, and (d) Print/Prepress Auditor. Fix every discovered defect and re-audit until spotless.
 5. **Sequential archiving**: Store numbered iteration previews (e.g., `all-versions-png/01_v1_initial.png`, `02_v2_polished.png`) with SHA-256 checksums without overwriting prior milestones.
 
