@@ -1,0 +1,4 @@
+interface:
+  display_name: "Academic Poster"
+  short_description: "Design, vector-plot, audit, and refine print-ready A0/A1 academic posters."
+  default_prompt: "Create or refine a print-ready academic conference poster from this paper, following layout archetypes, 1:1 vector plotting, and automated pixel QA."

@@ -1,0 +1,194 @@
+% !TEX program = xelatex
+% =========================================================================
+% Generic A0 Portrait Academic Poster Starter (841 x 1189 mm)
+% Cross-platform open-source font stack (Fira Sans + Fira Math + STIX2).
+% Swap font family lines below if custom corporate/conference fonts are installed.
+% =========================================================================
+\documentclass[12pt]{article}
+\usepackage[paperwidth=841mm,paperheight=1189mm,margin=0mm]{geometry}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{calc,positioning,arrows.meta,shadings}
+
+% --- Institutional / Partner Logo Toggle (0 = hidden, 1 = shown top-right) ---
+\def\ShowPartnerLogo{0}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\sloppy
+
+% ---------------------------------------------------------
+% Cross-Platform Typography (TeX Live open-source defaults)
+% ---------------------------------------------------------
+\setmainfont{FiraSans-Regular.otf}[
+  Ligatures = TeX,
+  BoldFont = FiraSans-Bold.otf,
+  ItalicFont = FiraSans-Italic.otf,
+  BoldItalicFont = FiraSans-BoldItalic.otf
+]
+\setsansfont{FiraSans-Regular.otf}[
+  Ligatures = TeX,
+  BoldFont = FiraSans-Bold.otf,
+  ItalicFont = FiraSans-Italic.otf,
+  BoldItalicFont = FiraSans-BoldItalic.otf
+]
+\newfontfamily\PosterBold{FiraSans-Bold.otf}[Ligatures=TeX]
+\newfontfamily\PosterMed{FiraSans-Medium.otf}[Ligatures=TeX]
+\newfontfamily\PosterBook{FiraSans-Regular.otf}[Ligatures=TeX]
+
+\setmathfont{FiraMath-Regular.otf}
+\setmathfont{STIXTwoMath-Regular.otf}[range={\mathcal,\mathbfcal,\mathfrak}]
+\setmathfont{FiraSans-Regular.otf}[range=up/{latin,Latin,num}]
+\setmathfont{FiraSans-Italic.otf}[range=it/{latin,Latin}]
+
+% Weight-matched minus sign for bold numeric deltas (prevents thin hyphen mismatch)
+\newcommand{\MedMinus}{\raisebox{0.27ex}{\rule{0.44em}{0.105em}}\kern0.04em}
+
+% Centered display equation helper with adjustable vertical breathing room
+\newcommand{\PosterEq}[2][2.5mm]{%
+  \par\vspace{#1}\noindent\makebox[\linewidth][c]{{\color{InkDark}#2}}\par\vspace{#1}%
+}
+
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+
+% ---------------------------------------------------------
+% Customizable Poster Color Tokens
+% ---------------------------------------------------------
+\definecolor{InkDark}{HTML}{161F2B}
+\definecolor{InkBody}{HTML}{24303F}
+\definecolor{InkMute}{HTML}{4E5E70}
+\definecolor{Hairline}{HTML}{B2C2D4}
+\definecolor{CardBorder}{HTML}{CCD8E5}
+\definecolor{RowRule}{HTML}{D4DEE8}
+
+\definecolor{PrimaryDeep}{HTML}{0B4B5C}
+\definecolor{PrimaryTone}{HTML}{0D5B6E}
+\definecolor{SecondaryDeep}{HTML}{242754}
+\definecolor{SecondaryTone}{HTML}{32366E}
+\definecolor{HeaderMint}{HTML}{A2EFE5}
+\definecolor{CanvasTint}{HTML}{F3F6FA}
+
+\definecolor{DataBlue}{HTML}{1752A4}
+\definecolor{DataRed}{HTML}{BA2B2B}
+\definecolor{WashPrimary}{HTML}{E6F0F4}
+\definecolor{WashSlate}{HTML}{F2F5F9}
+
+% Full-width section box with crisp solid banner header
+\newcommand{\PosterSection}[7]{%
+  \fill[white, fill opacity=0.96] (#1,#2) rectangle (#3,#4);
+  \draw[Hairline, line width=0.45mm] (#1,#2) rectangle (#3,#4);
+  \fill[#6] (#1,#2) rectangle (#3,#2+#7);
+  \node[anchor=west, inner sep=0pt, text=white,
+        font=\PosterBold\fontsize{33}{35}\selectfont]
+        at (#1+10, #2+#7/2) {#5};
+}
+
+% Inner crisp card / figure frame
+\newcommand{\FigFrame}[4]{%
+  \fill[white] (#1,#2) rectangle (#3,#4);
+  \draw[CardBorder, line width=0.32mm] (#1,#2) rectangle (#3,#4);
+}
+
+\begin{document}
+\begin{tikzpicture}[remember picture, overlay, x=1mm, y=-1mm, shift={(current page.north west)}]
+
+% Background canvas + Header Banner (y: 0 -> 131 mm)
+\fill[CanvasTint] (0,0) rectangle (841,1189);
+\shade[left color=PrimaryDeep, right color=SecondaryDeep] (0,0) rectangle (841,131);
+
+\node[anchor=west, inner sep=0pt, text=HeaderMint, font=\PosterBook\fontsize{24}{27}\selectfont]
+      at (22, 19) {Conference Venue 2026 \qquad Paper ID \qquad City, Country};
+
+\ifnum\ShowPartnerLogo=1
+  % Place optional verified institutional/partner logos here at y=19
+\fi
+
+\node[anchor=north west, inner sep=0pt, text width=797mm, align=left,
+      text=white, font=\PosterBold\fontsize{63}{68}\selectfont]
+      at (22, 32) {Main Academic Poster Title Spanning One\\or Two Clean Balanced Lines};
+
+\node[anchor=north west, inner sep=0pt, text=white, font=\PosterMed\fontsize{31}{34}\selectfont]
+      at (22, 95) {First Author\textsuperscript{1},\quad Second Author\textsuperscript{2},\quad and\ Corresponding Author\textsuperscript{1}};
+
+\node[anchor=north west, inner sep=0pt, text=white, opacity=0.95, font=\PosterBook\fontsize{20}{23}\selectfont]
+      at (22, 113) {\textsuperscript{1}\,Department, Institution A \quad \textsuperscript{2}\,Department, Institution B};
+
+% =========================================================
+% SECTION 1 (y: 138 -> 304 mm)
+% =========================================================
+\PosterSection{22}{138}{819}{304}{1. Introduction \& Motivation}{PrimaryDeep}{19}
+
+\node[anchor=north west, inner sep=0pt, text width=436mm, align=left,
+      text=InkBody, font=\PosterBook\fontsize{26.5}{33.0}\selectfont] at (32, 162.5) {%
+  Write self-contained academic prose suitable for unattended reading. State the core bottleneck directly, introduce key notation cleanly, and motivate the proposed approach using {\PosterMed\color{PrimaryTone}Fig.~1}.\\[4.5mm]
+  Follow with a concise bridge explaining how the proposed framework resolves the limitation and what empirical or theoretical benchmarks validate it.
+};
+
+\FigFrame{478}{162}{809}{244}
+\node[anchor=center, text=InkMute, font=\PosterMed\fontsize{20}{24}\selectfont] at (643.5, 203)
+     {Core Conceptual Schematic --- 1:1 Vector};
+\node[anchor=north west, inner sep=0pt, text=InkBody, font=\PosterBook\fontsize{17.5}{19.5}\selectfont]
+      at (478, 246.5) {{\PosterMed\color{InkDark}Fig.~1.} Crisp sentence-case academic figure caption without prose parentheses.};
+
+\fill[WashSlate] (478, 256) rectangle (809, 300);
+\fill[PrimaryDeep] (478, 256) rectangle (481.2, 300);
+\draw[CardBorder, line width=0.35mm] (478, 256) rectangle (809, 300);
+\node[anchor=north west, inner sep=0pt, text=PrimaryTone, font=\PosterBold\fontsize{20}{22}\selectfont]
+      at (487, 259) {Core Contributions};
+\node[anchor=north west, inner sep=0pt, text width=316mm, align=left,
+      text=InkBody, font=\PosterBook\fontsize{18.5}{23}\selectfont] at (487, 268.5) {%
+  {\PosterMed\color{PrimaryTone}\textbullet\ Contribution One:} Concise single-line statement.\\[1.2mm]
+  {\PosterMed\color{PrimaryTone}\textbullet\ Contribution Two:} Concise single-line statement.\\[1.2mm]
+  {\PosterMed\color{PrimaryTone}\textbullet\ Contribution Three:} Concise single-line evidence claim.
+};
+
+% =========================================================
+% SECTION 2 (y: 311 -> 635 mm)
+% =========================================================
+\PosterSection{22}{311}{819}{635}{2. Methodology \& System Design}{SecondaryDeep}{19}
+
+\node[anchor=center, text=InkMute, font=\PosterMed\fontsize{22}{26}\selectfont] at (420.5, 470)
+     {Adapt this region to the chosen archetype: Pipeline Diagram, Two-Column Derivations, or Dual Tracks};
+
+% =========================================================
+% SECTION 3 (y: 642 -> 1080 mm)
+% =========================================================
+\PosterSection{22}{642}{819}{1080}{3. Experiments \& Results}{PrimaryDeep}{19}
+
+\node[anchor=center, text=InkMute, font=\PosterMed\fontsize{22}{26}\selectfont] at (420.5, 860)
+     {Co-locate apparatus/dataset visuals beside 1:1 vector plots and full-row shaded tables};
+
+% =========================================================
+% SECTION 4 (y: 1086 -> 1176 mm; 13 mm print safety bottom margin)
+% =========================================================
+\PosterSection{22}{1086}{819}{1176}{4. Conclusions \& References}{SecondaryDeep}{18}
+
+\node[anchor=north west, inner sep=0pt, text width=472mm, align=left,
+      text=InkBody, font=\PosterBook\fontsize{22.5}{27.5}\selectfont] at (32, 1110) {%
+  {\PosterBold\color{PrimaryTone}\textbullet\ Primary Takeaway:} Summarize verified technical advance.\\[1.2mm]
+  {\PosterBold\color{PrimaryTone}\textbullet\ Empirical Scope:} Report concrete quantitative gains and operating bounds.\\[1.2mm]
+  {\PosterBold\color{PrimaryTone}\textbullet\ Open Limitations:} Note candid boundaries and next steps.
+};
+
+\draw[Hairline, line width=0.45mm] (512, 1110.5) -- (512, 1169.5);
+
+\node[anchor=north west, inner sep=0pt, text width=290mm, align=left,
+      text=InkMute, font=\PosterBook\fontsize{20.5}{27}\selectfont] at (520, 1110) {%
+  {\PosterMed\color{InkDark}[1]} Author A et al., \textit{Journal/Conf.}, Year.\\[1.5mm]
+  {\PosterMed\color{InkDark}[2]} Author B et al., \textit{Journal/Conf.}, Year.\\[2.2mm]
+  {\fontsize{18}{21}\selectfont{\PosterMed\color{InkDark}Support:} Grant or acknowledgment line when applicable.}
+};
+
+\end{tikzpicture}
+\end{document}
