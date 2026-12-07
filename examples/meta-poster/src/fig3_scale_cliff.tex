@@ -1,0 +1,110 @@
+\documentclass[tikz,border=1.5pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{xcolor}
+
+\IfFontExistsTF{Gotham Book}{
+  \setmainfont{Gotham Book}[
+    Ligatures = TeX,
+    BoldFont = Gotham Bold,
+    ItalicFont = Gotham Book Italic,
+    BoldItalicFont = Gotham Bold Italic
+  ]
+  \setsansfont{Gotham Book}[
+    Ligatures = TeX,
+    BoldFont = Gotham Bold,
+    ItalicFont = Gotham Book Italic,
+    BoldItalicFont = Gotham Bold Italic
+  ]
+  \newfontfamily\GothamMed{Gotham Medium}[Ligatures=TeX]
+}{
+  \setmainfont{FiraSans-Regular.otf}[
+    Ligatures = TeX,
+    BoldFont = FiraSans-Bold.otf,
+    ItalicFont = FiraSans-Italic.otf,
+    BoldItalicFont = FiraSans-BoldItalic.otf
+  ]
+  \setsansfont{FiraSans-Regular.otf}[
+    Ligatures = TeX,
+    BoldFont = FiraSans-Bold.otf,
+    ItalicFont = FiraSans-Italic.otf,
+    BoldItalicFont = FiraSans-BoldItalic.otf
+  ]
+  \newfontfamily\GothamMed{FiraSans-Medium.otf}[Ligatures=TeX]
+}
+\setmathfont{FiraMath-Regular.otf}
+\IfFontExistsTF{Gotham Book}{
+  \setmathfont{Gotham Book}[range=up/{latin,Latin,num}]
+  \setmathfont{Gotham Book Italic}[range=it/{latin,Latin}]
+}{
+  \setmathfont{FiraSans-Regular.otf}[range=up/{latin,Latin,num}]
+  \setmathfont{FiraSans-Italic.otf}[range=it/{latin,Latin}]
+}
+
+\definecolor{InkDark}{HTML}{16202A}
+\definecolor{InkBody}{HTML}{2B3A42}
+\definecolor{InkMute}{HTML}{52636B}
+\definecolor{GridLight}{HTML}{DAE5E3}
+\definecolor{ForestDeep}{HTML}{134E4A}
+\definecolor{SlateBlue}{HTML}{2B5B84}
+\definecolor{Terracotta}{HTML}{C2410C}
+\definecolor{SoftWarn}{HTML}{FDF2ED}
+
+\begin{document}
+\begin{tikzpicture}
+  \begin{axis}[
+    name=ax1,
+    scale only axis,
+    width=318mm,
+    height=82mm,
+    axis background/.style={fill=white},
+    axis lines*=left,
+    axis line style={InkMute, line width=1.1pt},
+    tick style={InkMute, line width=0.8pt},
+    tick label style={font=\sffamily\fontsize{13.4}{15.0}\selectfont, color=InkBody},
+    label style={font=\GothamMed\fontsize{14.2}{16.0}\selectfont, color=InkDark},
+    xlabel={Frame-to-Plot Embed Scale Factor},
+    ylabel={Printed Tick Font Size, pt},
+    xmin=0.48, xmax=1.06,
+    ymin=4.0, ymax=16.5,
+    xtick={0.5, 0.6, 0.7, 0.8, 0.9, 1.0},
+    ytick={6, 9, 12, 15},
+    grid=major,
+    grid style={GridLight, line width=0.6pt},
+    scaled ticks=false,
+    tick label style={/pgf/number format/fixed, /pgf/number format/precision=2},
+    clip=true,
+    legend style={at={(0.02,0.96)}, anchor=north west, draw=GridLight, fill=white,
+                  inner sep=4pt, font=\GothamMed\fontsize{12.6}{14.4}\selectfont, cells={anchor=west}}
+  ]
+    % Shaded illegible region below 12 pt at 1.5 m distance
+    \fill[SoftWarn] (axis cs:0.48, 4.0) rectangle (axis cs:1.06, 12.0);
+    \draw[Terracotta!85, densely dashed, line width=1.4pt] (axis cs:0.48, 12.0) -- (axis cs:1.06, 12.0);
+
+    % Journal 8 pt ticks pasted into poster frame -> fails across entire range
+    \addplot[SlateBlue, line width=2.4pt, domain=0.50:1.03] {8.0 * x};
+    \addlegendentry{Standard journal plot, 8 pt base}
+
+    % 10 pt ticks -> barely reaches 10 pt at 1.0x
+    \addplot[InkMute, densely dotted, line width=2.2pt, domain=0.50:1.03] {10.0 * x};
+    \addlegendentry{Intermediate plot, 10 pt base}
+
+    % Skill 1:1 vector standard: 13.5 pt nominal at ~1.0x embed scale
+    \addplot[ForestDeep, line width=2.8pt, domain=0.50:1.03] {13.5 * x};
+    \addlegendentry{1:1 Skill vector standard, 13.5 pt base}
+
+    % Highlighted target operating zone [0.95, 1.05] -> 12.8..14.2 pt
+    \addplot[only marks, mark=*, mark size=4.6pt, color=ForestDeep] coordinates {(1.0, 13.5)};
+    \addplot[only marks, mark=square*, mark size=4.2pt, color=Terracotta] coordinates {(0.60, 4.8) (0.75, 7.5)};
+
+    \node[anchor=south east, fill=SoftWarn, inner sep=2.5pt, text=Terracotta, font=\GothamMed\fontsize{12.8}{14.4}\selectfont]
+      at (axis cs:1.04, 4.4) {Below 12\,pt legibility floor at 1.5\,m};
+
+    \node[anchor=north east, draw=ForestDeep!55, fill=white, inner sep=3.4pt,
+          font=\GothamMed\fontsize{12.4}{14.2}\selectfont, text=ForestDeep, align=left]
+      at (axis cs:0.985, 15.9) {1:1 target zone: 13.5\,pt at 1.00x};
+  \end{axis}
+\end{tikzpicture}
+\end{document}

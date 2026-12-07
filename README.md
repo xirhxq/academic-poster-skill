@@ -56,6 +56,17 @@ python3 scripts/extract_matlab_fig.py \
   --out-dir path/to/extracted_data
 ```
 
+## Example Showcase (Meta-Poster)
+
+Built directly by applying this skill's workflow (`>= 80%` active box fill, `1:1` vector plotting, `0` non-math prose parentheses, and multi-round pixel-strip QA) to `academic-poster-skill` itself:
+
+- Print-Ready A0 PDF: [`examples/meta-poster/Academic_Poster_Skill_Poster_A0.pdf`](examples/meta-poster/Academic_Poster_Skill_Poster_A0.pdf)
+- Portable XeLaTeX Source: [`examples/meta-poster/src/meta_poster.tex`](examples/meta-poster/src/meta_poster.tex) & [`examples/meta-poster/src/fig3_scale_cliff.tex`](examples/meta-poster/src/fig3_scale_cliff.tex)
+
+<p align="center">
+  <img src="examples/meta-poster/Academic_Poster_Skill_Poster_A0_preview.png" alt="Academic Poster Skill A0 Meta-Poster Preview" width="680"/>
+</p>
+
 ## License
 
 MIT

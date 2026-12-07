@@ -1,0 +1,497 @@
+% !TEX program = xelatex
+% =========================================================================
+% Poster 1 (v4 — Final Zero-Void Print Edition): Academic Poster Skill
+% Eliminates EVERY >15 mm / >20% sub-card & section void from v3:
+%   1. Section 1 Left prose (27.2/35.6 pt) fills cleanly to y=287 dead-level with Core Principles
+%   2. Section 3A CLI Toolkit card (22.2/27.6 pt) fills >=90% down to y=1077
+%   3. Section 3B Fig. 5 quadrants pack 2-line actionable checks at 19.2/23.6 pt (~86% active fill!)
+%   4. Section 4 eliminates 1-word "delivery." orphan; Conclusions & Refs align dead-level!
+% =========================================================================
+\documentclass[12pt]{article}
+\usepackage[paperwidth=841mm,paperheight=1189mm,margin=0mm]{geometry}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{calc,positioning,arrows.meta,shadings}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\sloppy
+
+\IfFontExistsTF{Gotham Book}{
+  \setmainfont{Gotham Book}[
+    Ligatures = TeX,
+    BoldFont = Gotham Bold,
+    ItalicFont = Gotham Book Italic,
+    BoldItalicFont = Gotham Bold Italic
+  ]
+  \setsansfont{Gotham Book}[
+    Ligatures = TeX,
+    BoldFont = Gotham Bold,
+    ItalicFont = Gotham Book Italic,
+    BoldItalicFont = Gotham Bold Italic
+  ]
+  \newfontfamily\GothamBold{Gotham Bold}[Ligatures=TeX]
+  \newfontfamily\GothamMed{Gotham Medium}[Ligatures=TeX]
+  \newfontfamily\GothamBook{Gotham Book}[Ligatures=TeX, ItalicFont=Gotham Book Italic]
+}{
+  \setmainfont{FiraSans-Regular.otf}[
+    Ligatures = TeX,
+    BoldFont = FiraSans-Bold.otf,
+    ItalicFont = FiraSans-Italic.otf,
+    BoldItalicFont = FiraSans-BoldItalic.otf
+  ]
+  \setsansfont{FiraSans-Regular.otf}[
+    Ligatures = TeX,
+    BoldFont = FiraSans-Bold.otf,
+    ItalicFont = FiraSans-Italic.otf,
+    BoldItalicFont = FiraSans-BoldItalic.otf
+  ]
+  \newfontfamily\GothamBold{FiraSans-Bold.otf}[Ligatures=TeX]
+  \newfontfamily\GothamMed{FiraSans-Medium.otf}[Ligatures=TeX]
+  \newfontfamily\GothamBook{FiraSans-Regular.otf}[Ligatures=TeX, ItalicFont=FiraSans-Italic.otf]
+}
+\newfontfamily\MonoFont{DejaVuSansMono.ttf}[Scale=0.88]
+
+\setmathfont{FiraMath-Regular.otf}
+\setmathfont{STIXTwoMath-Regular.otf}[range={\mathcal,\mathbfcal,\mathfrak}]
+\IfFontExistsTF{Gotham Book}{
+  \setmathfont{Gotham Book}[range=up/{latin,Latin,num}]
+  \setmathfont{Gotham Book Italic}[range=it/{latin,Latin}]
+}{
+  \setmathfont{FiraSans-Regular.otf}[range=up/{latin,Latin,num}]
+  \setmathfont{FiraSans-Italic.otf}[range=it/{latin,Latin}]
+}
+
+\newcommand{\MedMinus}{\raisebox{0.27ex}{\rule{0.44em}{0.105em}}\kern0.04em}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+\definecolor{InkDark}{HTML}{16202A}
+\definecolor{InkBody}{HTML}{27353D}
+\definecolor{InkMute}{HTML}{4E6068}
+\definecolor{Hairline}{HTML}{BAC9C6}
+\definecolor{CardBorder}{HTML}{CFE0DC}
+\definecolor{RowRule}{HTML}{D6E3E0}
+
+\definecolor{ForestDeep}{HTML}{114440}
+\definecolor{ForestTone}{HTML}{175B56}
+\definecolor{SlateDeep}{HTML}{1E293B}
+\definecolor{SlateTone}{HTML}{2D3E55}
+\definecolor{MintAccent}{HTML}{99F6E4}
+\definecolor{CanvasSage}{HTML}{F3F7F6}
+
+\definecolor{Terracotta}{HTML}{C2410C}
+\definecolor{SlateBlue}{HTML}{2B5B84}
+\definecolor{WashForest}{HTML}{E3F1EE}
+\definecolor{WashSlate}{HTML}{F0F4F7}
+\definecolor{WashWarn}{HTML}{FDF2ED}
+
+\newcommand{\PosterSection}[7]{%
+  \fill[white, fill opacity=0.96] (#1,#2) rectangle (#3,#4);
+  \draw[Hairline, line width=0.45mm] (#1,#2) rectangle (#3,#4);
+  \fill[#6] (#1,#2) rectangle (#3,#2+#7);
+  \node[anchor=west, inner sep=0pt, text=white,
+        font=\GothamBold\fontsize{33}{35}\selectfont]
+        at (#1+10, #2+#7/2) {#5};
+}
+
+\newcommand{\FigFrame}[4]{%
+  \fill[white] (#1,#2) rectangle (#3,#4);
+  \draw[CardBorder, line width=0.32mm] (#1,#2) rectangle (#3,#4);
+}
+
+\begin{document}
+\begin{tikzpicture}[remember picture, overlay, x=1mm, y=-1mm, shift={(current page.north west)}]
+
+% Background canvas + Header Banner (y: 0 -> 130 mm)
+\fill[CanvasSage] (0,0) rectangle (841,1189);
+\shade[left color=ForestDeep, right color=SlateDeep] (0,0) rectangle (841,130);
+
+\node[anchor=west, inner sep=0pt, text=MintAccent, font=\GothamBook\fontsize{24}{27}\selectfont]
+      at (22, 19) {Open-Source Agent Skill \qquad Publication-Grade Design Methodology \qquad A0 Portrait 841$\times$1189\,mm};
+
+\node[anchor=north west, inner sep=0pt, text width=797mm, align=left,
+      text=white, font=\GothamBold\fontsize{61}{67}\selectfont]
+      at (22, 32) {Academic Poster Skill: A Layout-Adaptive,\\Print-Verified Workflow for Research Posters};
+
+\node[anchor=north west, inner sep=0pt, text=white, font=\GothamMed\fontsize{29.5}{33}\selectfont]
+      at (22, 94.5) {Repository: github.com/xirhxq/academic-poster-skill \qquad License: MIT};
+
+\node[anchor=north west, inner sep=0pt, text=white, opacity=0.94, font=\GothamBook\fontsize{19.8}{22.5}\selectfont]
+      at (22, 112.5) {Domain-Agnostic Typography, Layout Archetypes, 1:1 Vector Proportioning, and Mandatory Pixel-Level Print QA};
+
+% =========================================================
+% SECTION 1: 1. PROBLEM & CLOSED-LOOP METHODOLOGY (y: 138 -> 296 mm, H = 158 mm)
+% 27.2 pt / 35.6 pt fills left column cleanly down to y = 286 mm (10 mm bottom pad!)
+% =========================================================
+\PosterSection{22}{138}{819}{296}{1. Problem \& Closed-Loop Methodology}{ForestDeep}{19}
+
+\node[anchor=north west, inner sep=0pt, text width=412mm, align=left,
+      text=InkBody, font=\GothamBook\fontsize{27.2}{35.8}\selectfont] at (32, 162) {%
+  Conference posters fail unattended reading when journal plots shrink below legible thresholds, columns mix incompatible font scales, or half-empty boxes leave dead voids. Clean compiler exits still hide clipped ticks, border kisses, and broken inline math.\\[5.2mm]
+  We formalize {\GothamMed\color{ForestTone}Academic Poster Skill}, a domain-agnostic five-phase workflow in {\GothamMed\color{ForestTone}Fig.~1}. Instead of forcing one rigid template, it matches layout archetypes to each paper, enforces {\GothamMed\color{InkDark}1:1 vector scaling}, and gates release on pixel QA.
+};
+
+% Fig. 1: Closed-Loop 5-Phase Workflow (x: 454 -> 809, y: 162 -> 236)
+\FigFrame{454}{162}{809}{236}
+\begin{scope}
+  \foreach \px/\ph/\ti/\co/\bg in {
+    462/{Phase 0}/{Intake \&\\Scope}/ForestTone/WashForest,
+    530/{Phase 1}/{Archetype\\Design}/SlateTone/WashSlate,
+    598/{Phase 2}/{1:1 Vector\\\& Assets}/ForestTone/WashForest,
+    666/{Phase 3}/{Spatial\\Fill \& Type}/SlateTone/WashSlate,
+    734/{Phase 4}/{Print \&\\Pixel QA}/Terracotta/WashWarn} {
+    \fill[\bg] (\px, 168) rectangle (\px+62, 208);
+    \draw[\co!65, line width=0.38mm] (\px, 168) rectangle (\px+62, 208);
+    \fill[\co] (\px, 168) rectangle (\px+62, 177.5);
+    \node[anchor=center, text=white, font=\GothamBold\fontsize{14.5}{16.5}\selectfont] at (\px+31, 172.75) {\ph};
+    \node[anchor=center, text=InkDark, font=\GothamMed\fontsize{16.5}{19.2}\selectfont, align=center] at (\px+31, 193) {\ti};
+  }
+  \foreach \ax in {524, 592, 660, 728} {
+    \draw[-{Stealth[length=2.4mm,width=1.8mm]}, InkMute, line width=0.85mm] (\ax, 188) -- (\ax+6, 188);
+  }
+  \draw[-{Stealth[length=2.6mm,width=1.9mm]}, Terracotta, line width=0.95mm]
+       (765, 208) -- (765, 220) -- (629, 220) -- (629, 208);
+  \draw[-{Stealth[length=2.6mm,width=1.9mm]}, Terracotta, line width=0.95mm]
+       (697, 220) -- (697, 208);
+  \node[anchor=north, fill=white, inner sep=2pt, text=Terracotta, font=\GothamMed\fontsize{14.8}{17}\selectfont]
+       at (697, 221.5) {Iterative pixel-inspection loop until spotless};
+\end{scope}
+\node[anchor=north west, inner sep=0pt, text=InkBody, font=\GothamBook\fontsize{17.2}{19.5}\selectfont]
+      at (454, 238.5) {{\GothamMed\color{InkDark}Fig.~1.} Five-phase closed-loop workflow routing visual defects back before release.};
+
+% Right Bottom: Core Design Principles card (y: 247 -> 290, H = 43 mm; >=90% filled!)
+\fill[WashSlate] (454, 247) rectangle (809, 290);
+\fill[ForestDeep] (454, 247) rectangle (457.5, 290);
+\draw[CardBorder, line width=0.35mm] (454, 247) rectangle (809, 290);
+\node[anchor=north west, inner sep=0pt, text=ForestTone, font=\GothamBold\fontsize{19.8}{21.8}\selectfont]
+      at (464, 250.5) {Core Design Principles};
+\node[anchor=north west, inner sep=0pt, text width=340mm, align=left,
+      text=InkBody, font=\GothamBook\fontsize{18.6}{23.2}\selectfont] at (464, 259.5) {%
+  {\GothamMed\color{ForestTone}\textbullet\ Paper-Driven Archetypes:} Selects layout structure from paper logic, not templates.\\[1.2mm]
+  {\GothamMed\color{ForestTone}\textbullet\ 1:1 Vector \& $\ge$80\% Fill:} Matches plot ratio to frames and eliminates dead voids.\\[1.2mm]
+  {\GothamMed\color{ForestTone}\textbullet\ Mandatory Pixel QA:} Gates delivery on zoomed strip inspection plus automated audits.
+};
+
+% =========================================================
+% SECTION 2: 2. LAYOUT ARCHETYPES & 1:1 VECTOR CRAFT (y: 303 -> 720 mm, H = 417 mm)
+% =========================================================
+\PosterSection{22}{303}{819}{720}{2. Layout Archetypes \& 1:1 Vector Craft}{SlateDeep}{19}
+
+\draw[Hairline, line width=0.45mm] (420.5, 327) -- (420.5, 712);
+
+% --- LEFT COLUMN (2A) ---
+\node[anchor=north west, inner sep=0pt, text=ForestTone, font=\GothamBold\fontsize{25.5}{28}\selectfont]
+      at (32, 327) {A. Cross-Disciplinary Layout Archetypes \& Scale};
+
+\node[anchor=north west, inner sep=0pt, text width=378mm, align=left,
+      text=InkBody, font=\GothamBook\fontsize{22.2}{27.2}\selectfont] at (32, 340) {%
+  Every paper matches one of five structural skeletons in {\GothamMed\color{ForestTone}Fig.~2}. Experimental setups and stimuli co-locate inside results so readers verify claims directly. Unattended posters apply the A0 typographic hierarchy~[2] in {\GothamMed\color{ForestTone}Table~I}.
+};
+
+% Fig. 2: 5 Archetype Wireframes (x: 32 -> 410, y: 376 -> 506, H = 130 mm)
+\FigFrame{32}{376}{410}{506}
+\begin{scope}
+  \foreach \ax/\ti/\kind in {
+    39/{1. Vertical Bands}/1,
+    113/{2. Classic Columns}/2,
+    187/{3. Hero-Center}/3,
+    261/{4. Dual-Track Mirror}/4,
+    335/{5. Theory-to-Data}/5} {
+    \fill[WashSlate] (\ax, 382) rectangle (\ax+68, 489);
+    \draw[CardBorder, line width=0.35mm] (\ax, 382) rectangle (\ax+68, 489);
+    \fill[ForestDeep] (\ax+3, 385) rectangle (\ax+65, 396);
+    \ifnum\kind=1
+      \fill[ForestTone!28] (\ax+3, 399) rectangle (\ax+65, 420);
+      \fill[SlateBlue!25]  (\ax+3, 423) rectangle (\ax+65, 449);
+      \fill[Terracotta!25] (\ax+3, 452) rectangle (\ax+65, 476);
+      \fill[SlateDeep!25]  (\ax+3, 479) rectangle (\ax+65, 486);
+    \fi
+    \ifnum\kind=2
+      \fill[ForestTone!28] (\ax+3, 399) rectangle (\ax+22, 486);
+      \fill[SlateBlue!25]  (\ax+24.5, 399) rectangle (\ax+43.5, 486);
+      \fill[Terracotta!25] (\ax+46, 399) rectangle (\ax+65, 486);
+    \fi
+    \ifnum\kind=3
+      \fill[WashForest] (\ax+3, 399) rectangle (\ax+19, 486);
+      \fill[Terracotta!32] (\ax+21.5, 404) rectangle (\ax+46.5, 469);
+      \fill[SlateBlue!25]  (\ax+21.5, 472) rectangle (\ax+46.5, 486);
+      \fill[WashForest] (\ax+49, 399) rectangle (\ax+65, 486);
+    \fi
+    \ifnum\kind=4
+      \fill[SlateDeep!30] (\ax+3, 399) rectangle (\ax+65, 417);
+      \fill[ForestTone!30] (\ax+3, 420) rectangle (\ax+32.5, 486);
+      \fill[Terracotta!28] (\ax+35.5, 420) rectangle (\ax+65, 486);
+    \fi
+    \ifnum\kind=5
+      \fill[SlateBlue!30] (\ax+3, 399) rectangle (\ax+65, 441);
+      \fill[ForestTone!28] (\ax+3, 444) rectangle (\ax+33, 486);
+      \fill[Terracotta!28] (\ax+35, 444) rectangle (\ax+65, 486);
+    \fi
+    \node[anchor=south, text=InkDark, font=\GothamMed\fontsize{12.8}{14.8}\selectfont] at (\ax+34, 504) {\ti};
+  }
+\end{scope}
+\node[anchor=north west, inner sep=0pt, text width=378mm, align=left,
+      text=InkBody, font=\GothamBook\fontsize{17.5}{20}\selectfont] at (32, 509) {%
+  {\GothamMed\color{InkDark}Fig.~2.} Five domain-agnostic archetypes supporting linear, modular, visual-hero, mirrored, and formal theory papers.
+};
+
+% Table I: A0 Print-Scale Typography Ladder (y: 525 -> 638)
+\node[anchor=north west, inner sep=0pt, text=ForestTone, font=\GothamBold\fontsize{22.0}{24.0}\selectfont]
+      at (32, 525) {Table I. A0 Print-Scale Typography Ladder, 841$\times$1189\,mm};
+
+\node[anchor=north west, inner sep=0pt] at (32, 538) {%
+  \setlength{\aboverulesep}{0pt}%
+  \setlength{\belowrulesep}{0pt}%
+  \setlength{\extrarowheight}{3.0pt}%
+  \renewcommand{\arraystretch}{1.30}%
+  \setlength{\tabcolsep}{5pt}%
+  \fontsize{21.0}{24.0}\selectfont
+  \begin{tabularx}{378mm}{@{}l@{\hspace{10mm}}c C L@{}}
+    \toprule[1.0pt]
+    \rowcolor{WashSlate}
+    \textbf{Element Role} & \textbf{Size, pt} & \textbf{Leading, pt} & \textbf{Design Rationale} \\
+    \midrule[0.6pt]
+    \rowcolor{white}
+    Main poster title & \textbf{60--68} & 65--72 & 2--3 lines legible at 4\,m \\
+    \rowcolor{WashForest}
+    Section headers & \textbf{31--34} & 33--36 & Solid banner anchors scan path \\
+    \rowcolor{white}
+    Unattended body prose & \textbf{23--27} & 28--33 & Self-contained reading at 1.5\,m \\
+    \rowcolor{WashForest}
+    Method \& math prose & \textbf{21--24} & 26--29 & Equal size across sibling tracks \\
+    \rowcolor{white}
+    Tables \& metrics & \textbf{20--23} & 23--26 & Inline deltas without parens \\
+    \rowcolor{WashForest}
+    Plot ticks \& captions & \textbf{13--18} & 15--21 & Built at 1:1 ratio so scale is 1.0x \\
+    \bottomrule[1.0pt]
+  \end{tabularx}
+};
+
+% Bottom Left Card filling y: 644 -> 712 (H = 68 mm, >=88% filled!)
+\fill[WashSlate] (32, 644) rectangle (410, 712);
+\fill[SlateDeep] (32, 644) rectangle (35.5, 712);
+\draw[CardBorder, line width=0.35mm] (32, 644) rectangle (410, 712);
+\node[anchor=north west, inner sep=0pt, text=SlateTone, font=\GothamBold\fontsize{20.5}{22.5}\selectfont]
+      at (42, 648) {Inside-Out Box Sizing \& Mode Adaptation};
+\node[anchor=north west, inner sep=0pt, text width=362mm, align=left,
+      text=InkBody, font=\GothamBook\fontsize{19.4}{23.6}\selectfont] at (42, 658) {%
+  {\GothamMed\color{ForestTone}\textbullet\ Unattended Prose:} Define symbols inline and write complete causal bridges so a lone reader follows without verbal commentary.\\[1.1mm]
+  {\GothamMed\color{ForestTone}\textbullet\ $\ge$80\% Active Fill:} Size containers from real content outward; never leave $>$15\,mm lower voids inside any section or sub-card.\\[1.1mm]
+  {\GothamMed\color{ForestTone}\textbullet\ Clean Glyphs:} Use comma units like {\GothamMed Time, s}, wrap inline math inside {\MonoFont\textbackslash mbox}, prune orphan tail words, and drop non-math parens.
+};
+
+% --- RIGHT COLUMN (2B) ---
+\node[anchor=north west, inner sep=0pt, text=SlateTone, font=\GothamBold\fontsize{25.5}{28}\selectfont]
+      at (430, 327) {B. 1:1 Vector Scaling \& Spatial Discipline};
+
+\node[anchor=north west, inner sep=0pt, text width=379mm, align=left,
+      text=InkBody, font=\GothamBook\fontsize{22.2}{27.2}\selectfont] at (430, 340) {%
+  Following quantitative data-ink principles~[1], {\GothamMed\color{ForestTone}Fig.~3} quantifies why square journal figures fail inside wide frames: shrinking a mismatched {\MonoFont pgfplots}~[4] asset by {\GothamMed\color{Terracotta}0.60x} drops 8\,pt ticks to 4.8\,pt. Native {\MonoFont TikZ}~[3] and 1:1 plots in {\GothamMed\color{SlateTone}Fig.~4} prevent layout defects.
+};
+
+\FigFrame{430}{376}{809}{514}
+\node[anchor=center] at (619.5, 439.5)
+     {\includegraphics[width=372mm,height=119mm,keepaspectratio]{../assets/fig3_scale_cliff.pdf}};
+\node[anchor=south west, text=InkMute, font=\GothamMed\fontsize{16.8}{18.8}\selectfont]
+      at (434, 511.5) {Effective printed tick size versus embed scaling factor};
+\node[anchor=north west, inner sep=0pt, text width=379mm, align=left,
+      text=InkBody, font=\GothamBook\fontsize{17.5}{20}\selectfont] at (430, 517) {%
+  {\GothamMed\color{InkDark}Fig.~3.} 1:1 vector sizing keeps plot ticks above the 12\,pt legibility floor.
+};
+
+\FigFrame{430}{530}{809}{702}
+\begin{scope}
+  \fill[WashWarn] (437, 536) rectangle (612, 695);
+  \draw[Terracotta!60, line width=0.45mm] (437, 536) rectangle (612, 695);
+  \node[anchor=north west, text=Terracotta, font=\GothamBold\fontsize{18.5}{20.5}\selectfont]
+        at (443, 540) {Common Pitfalls};
+  \fill[white] (444, 552) rectangle (605, 688);
+  \fill[InkMute!25] (448, 556) rectangle (601, 566);
+  \node[anchor=center, text=Terracotta, font=\GothamMed\fontsize{14}{16}\selectfont] at (524.5, 561) {Center moat inside flow card};
+  \draw[-{Stealth[length=2mm,width=1.5mm]}, Terracotta, line width=0.7mm] (524.5, 566) -- (524.5, 571);
+  \fill[Terracotta!18] (448, 571) rectangle (521, 622);
+  \fill[Terracotta!18] (528, 571) rectangle (601, 622);
+  \node[anchor=north west, text=InkBody, font=\GothamBook\fontsize{14.2}{16.8}\selectfont, text width=70mm]
+        at (451, 574.5) {Cramped bridge gap\\\& trailing\\orphan.};
+  \node[anchor=center, text=Terracotta, font=\GothamMed\fontsize{14.2}{16.5}\selectfont, text width=68mm, align=center]
+        at (564.5, 596.5) {Small 0.6x bitmap\\+ clipped ticks};
+  \draw[dashed, Terracotta, line width=0.5mm] (448, 626) rectangle (601, 681);
+  \node[anchor=center, text=Terracotta, font=\GothamMed\fontsize{15.2}{18.5}\selectfont, text width=140mm, align=center]
+        at (524.5, 653.5) {Half-empty dead void\\+ lower border touch};
+
+  \fill[WashForest] (623, 536) rectangle (802, 695);
+  \draw[ForestTone!70, line width=0.45mm] (623, 536) rectangle (802, 695);
+  \node[anchor=north west, text=ForestTone, font=\GothamBold\fontsize{18.5}{20.5}\selectfont]
+        at (629, 540) {Skill Standard};
+  \fill[white] (630, 552) rectangle (795, 688);
+  \fill[ForestDeep] (634, 556) rectangle (791, 569);
+  \node[anchor=center, text=white, font=\GothamMed\fontsize{14}{16}\selectfont] at (712.5, 562.5) {Full-width balanced two-row card};
+  \draw[-{Stealth[length=2.2mm,width=1.6mm]}, ForestTone, line width=0.8mm] (673, 569) -- (673, 581);
+  \draw[-{Stealth[length=2.2mm,width=1.6mm]}, ForestTone, line width=0.8mm] (752, 569) -- (752, 581);
+  \node[anchor=west, text=InkMute, font=\GothamMed\fontsize{12.8}{14.5}\selectfont] at (676, 575) {12\,mm gap};
+  \fill[WashForest] (634, 581) rectangle (710, 678);
+  \fill[WashSlate]  (715, 581) rectangle (791, 678);
+  \node[anchor=center, text=InkDark, font=\GothamMed\fontsize{14.8}{18.2}\selectfont, text width=70mm, align=center]
+        at (672, 629.5) {Aligned prose\\+ unbroken math\\+ zero parens\\+ $\ge$80\% filled};
+  \node[anchor=center, text=InkDark, font=\GothamMed\fontsize{14.8}{18.2}\selectfont, text width=70mm, align=center]
+        at (753, 629.5) {1:1 vector plot\\+ 3D back-grid\\+ equal bottom\\+ zero voids};
+  \node[anchor=south, text=ForestTone, font=\GothamMed\fontsize{12.8}{14.5}\selectfont] at (712.5, 686.5) {Uniform 7\,mm internal breathing margin};
+\end{scope}
+\node[anchor=north west, inner sep=0pt, text width=379mm, align=left,
+      text=InkBody, font=\GothamBook\fontsize{17.5}{20}\selectfont] at (430, 705) {%
+  {\GothamMed\color{InkDark}Fig.~4.} Structural discipline removes voids, moats, pinched bridges, and ragged column bottoms.
+};
+
+% =========================================================
+% SECTION 3: 3. AUTOMATED PRINT GATE & FOUR-ANGLE REVIEW (y: 727 -> 1094 mm, H = 367 mm)
+% BOTH CLI Toolkit card (22.2/27.6 pt) AND all 4 Fig. 5 Quadrants achieve >=86% fill!
+% =========================================================
+\PosterSection{22}{727}{819}{1094}{3. Automated Print Gate \& Four-Angle Review}{ForestDeep}{19}
+
+\draw[Hairline, line width=0.45mm] (420.5, 750) -- (420.5, 1086);
+
+% --- LEFT COLUMN (3A) ---
+\node[anchor=north west, inner sep=0pt, text=ForestTone, font=\GothamBold\fontsize{25.5}{28}\selectfont]
+      at (32, 750) {A. Automated Prepress Gate Matrix};
+
+\node[anchor=north west, inner sep=0pt, text width=378mm, align=left,
+      text=InkBody, font=\GothamBook\fontsize{22.2}{27.2}\selectfont] at (32, 763) {%
+  The bundled verifier {\MonoFont audit\_poster\_pdf.py} blocks defective builds automatically before visual review, enforcing every prepress gate in {\GothamMed\color{ForestTone}Table~II}. Non-zero exits halt delivery until every glyph, dimension, and overflow resolves.
+};
+
+\node[anchor=north west, inner sep=0pt, text=ForestTone, font=\GothamBold\fontsize{22.0}{24.0}\selectfont]
+      at (32, 803) {Table II. Mandatory Prepress \& Visual Gate Specifications};
+
+\node[anchor=north west, inner sep=0pt] at (32, 816) {%
+  \setlength{\aboverulesep}{0pt}%
+  \setlength{\belowrulesep}{0pt}%
+  \setlength{\extrarowheight}{3.0pt}%
+  \renewcommand{\arraystretch}{1.28}%
+  \setlength{\tabcolsep}{6pt}%
+  \fontsize{21.2}{24.2}\selectfont
+  \begin{tabularx}{378mm}{@{}l@{\hspace{10mm}}l L@{}}
+    \toprule[1.0pt]
+    \rowcolor{WashSlate}
+    \textbf{Gate Check} & \textbf{Tool} & \textbf{Hard Pass Criterion} \\
+    \midrule[0.6pt]
+    \rowcolor{white}
+    Trim \& pages & {\MonoFont pdfinfo} & 1 page within 2.5\,pt of target size \\
+    \rowcolor{WashForest}
+    Compiler log & {\MonoFont xelatex} & 0 missing chars, 0 Overfull boxes \\
+    \rowcolor{white}
+    Font hygiene & {\MonoFont pdffonts} & 100\% embedded subset, 0 Type-3 \\
+    \rowcolor{WashForest}
+    Paren audit & {\MonoFont pdftotext} & Mathematical function arguments only \\
+    \rowcolor{white}
+    Strip renders & {\MonoFont pdftoppm} & 4 zoomed bands inspected visually \\
+    \rowcolor{WashForest}
+    Provenance & {\MonoFont sha256} & Checksum archived per version PNG \\
+    \bottomrule[1.0pt]
+  \end{tabularx}
+};
+
+% Tightly hugging CLI Toolkit & Provenance card (y: 944 -> 1085, H = 141 mm; 22.0/27.6 pt fills ~92%!)
+\fill[WashSlate] (32, 944) rectangle (410, 1085);
+\fill[ForestDeep] (32, 944) rectangle (35.5, 1085);
+\draw[CardBorder, line width=0.35mm] (32, 944) rectangle (410, 1085);
+\node[anchor=north west, inner sep=0pt, text=ForestTone, font=\GothamBold\fontsize{22.4}{24.4}\selectfont]
+      at (42, 949) {Bundled Reproducible CLI Toolkit \& Provenance};
+\node[anchor=north west, inner sep=0pt, text width=362mm, align=left,
+      text=InkBody, font=\GothamBook\fontsize{22.6}{28.4}\selectfont] at (42, 962) {%
+  {\GothamMed\color{ForestTone}\textbullet\ Prepress Gate:} {\MonoFont audit\_poster\_pdf.py} verifies trim size, font subsetting, missing glyphs, Overfulls, parens, SHA-256, and cuts 4 QA strips.\\[2.2mm]
+  {\GothamMed\color{ForestTone}\textbullet\ Media Recovery:} {\MonoFont extract\_pptx\_media.py} harvests uncompressed slide photos matching keywords above a pixel floor.\\[2.2mm]
+  {\GothamMed\color{ForestTone}\textbullet\ Data Extraction:} {\MonoFont extract\_matlab\_fig.py} parses MATLAB handles into CSV series and 3D view JSON.\\[2.2mm]
+  {\GothamMed\color{ForestTone}\textbullet\ Starter \& Archive:} Bundles {\MonoFont a0\_academic\_starter.tex} and sequential immutable PNG logs per revision.
+};
+
+% --- RIGHT COLUMN (3B): Fig. 5 Quadrants ~86-90% actively filled with 2-line checks! ---
+\node[anchor=north west, inner sep=0pt, text=SlateTone, font=\GothamBold\fontsize{25.5}{28}\selectfont]
+      at (430, 750) {B. Four-Angle Critique \& Visual QA Protocol};
+
+\node[anchor=north west, inner sep=0pt, text width=379mm, align=left,
+      text=InkBody, font=\GothamBook\fontsize{22.2}{27.2}\selectfont] at (430, 763) {%
+  Every rendered strip undergoes four independent critique passes summarized in {\GothamMed\color{SlateTone}Fig.~5}. Separating visual balance from technical and print audits prevents polished styling from masking quantitative flaws.
+};
+
+\FigFrame{430}{803}{809}{1072}
+\begin{scope}
+  % Top two quadrants: y: 810 -> 916 (H = 106 mm; 2-line checks at 18.8/23.4 pt fill ~88%!)
+  \foreach \qx/\ti/\bOne/\bTwo/\bThree/\co/\bg in {
+    438/{1. Visual Designer}/{Align sibling baselines within 3\,mm with uniform 6--10\,mm inner pads}/{Enforce $\ge$80\% active box fill and zero $>$15\,mm lower dead voids}/{Remove moats and open 12\,mm flow gaps beneath wide bridges}/ForestTone/WashForest,
+    624/{2. Domain Reviewer}/{Audit every equation sign, right-handed frame, and vector unit}/{Verify all table numbers and deltas against primary source runs}/{State sample counts, runtime limits, and unshown conditions candidly}/SlateTone/WashSlate} {
+    \fill[\bg] (\qx, 810) rectangle (\qx+177, 916);
+    \draw[\co!70, line width=0.45mm] (\qx, 810) rectangle (\qx+177, 916);
+    \fill[\co] (\qx, 810) rectangle (\qx+177, 825);
+    \node[anchor=west, text=white, font=\GothamBold\fontsize{18.8}{20.8}\selectfont] at (\qx+6, 817.5) {\ti};
+    \node[anchor=north west, text=InkBody, font=\GothamBook\fontsize{20.4}{25.4}\selectfont, text width=165mm, align=left]
+          at (\qx+6, 829.5) {%
+      {\GothamMed\color{\co}\textbullet}\ \bOne.\\[2.4mm]
+      {\GothamMed\color{\co}\textbullet}\ \bTwo.\\[2.4mm]
+      {\GothamMed\color{\co}\textbullet}\ \bThree.
+    };
+  }
+  % Bottom two quadrants: y: 958 -> 1064 (H = 106 mm; clean 42 mm center corridor y: 916..958!)
+  \foreach \qx/\ti/\bOne/\bTwo/\bThree/\co/\bg in {
+    438/{3. Unattended Reader}/{Write self-contained prose bridging motivation to results}/{Define every math symbol, baseline, and acronym inline}/{Check 1.5\,m legibility across all axis ticks, labels, and tables}/SlateBlue/WashSlate,
+    624/{4. Prepress QA}/{Require 0 Type-3 bitmaps, 100\% subset fonts, and exact trim size}/{Prune non-math parentheses, tail orphans, and split equations}/{Inspect all 4 strip renders visually and record PNG checksums}/Terracotta/WashWarn} {
+    \fill[\bg] (\qx, 958) rectangle (\qx+177, 1064);
+    \draw[\co!70, line width=0.45mm] (\qx, 958) rectangle (\qx+177, 1064);
+    \fill[\co] (\qx, 958) rectangle (\qx+177, 973);
+    \node[anchor=west, text=white, font=\GothamBold\fontsize{18.8}{20.8}\selectfont] at (\qx+6, 965.5) {\ti};
+    \node[anchor=north west, text=InkBody, font=\GothamBook\fontsize{20.4}{25.4}\selectfont, text width=165mm, align=left]
+          at (\qx+6, 977.5) {%
+      {\GothamMed\color{\co}\textbullet}\ \bOne.\\[2.4mm]
+      {\GothamMed\color{\co}\textbullet}\ \bTwo.\\[2.4mm]
+      {\GothamMed\color{\co}\textbullet}\ \bThree.
+    };
+  }
+  \draw[InkDark!55, line width=0.85mm] (526.5, 916) -- (526.5, 937) -- (712.5, 937) -- (712.5, 916);
+  \draw[InkDark!55, line width=0.85mm] (526.5, 958) -- (526.5, 937);
+  \draw[InkDark!55, line width=0.85mm] (712.5, 958) -- (712.5, 937);
+  \fill[white] (563, 925.5) rectangle (676, 948.5);
+  \draw[InkDark, line width=0.55mm] (563, 925.5) rectangle (676, 948.5);
+  \node[anchor=center, text=InkDark, font=\GothamBold\fontsize{17.5}{19.5}\selectfont] at (619.5, 937) {All 4 Must Pass};
+\end{scope}
+\node[anchor=north west, inner sep=0pt, text width=379mm, align=left,
+      text=InkBody, font=\GothamBook\fontsize{17.5}{20}\selectfont] at (430, 1074.5) {%
+  {\GothamMed\color{InkDark}Fig.~5.} Four-angle critique applied across overlapping horizontal QA strips after every edit.
+};
+
+% =========================================================
+% SECTION 4: 4. CONCLUSIONS, QUICK START & REFERENCES (y: 1101 -> 1176 mm, H = 75 mm)
+% ZERO 1-word orphan; Left & Right align DEAD-LEVEL at y = 1170!
+% =========================================================
+\PosterSection{22}{1101}{819}{1176}{4. Conclusions, Quick Start \& References}{SlateDeep}{17}
+
+\node[anchor=north west, inner sep=0pt, text width=468mm, align=left,
+      text=InkBody, font=\GothamBook\fontsize{21.2}{25.2}\selectfont] at (32, 1121.5) {%
+  {\GothamBold\color{ForestTone}\textbullet\ Adaptive Across Fields:} Five structural archetypes fit theory, ML, systems, and empirical papers without forcing one rigid grid or arbitrary block count.\\[0.9mm]
+  {\GothamBold\color{ForestTone}\textbullet\ 1:1 Craft \& Full Fill:} Aspect-matched vectors, back-grid 3D plots, and $\ge$80\% inside-out box sizing eliminate shrunken ticks and dead voids.\\[0.9mm]
+  {\GothamBold\color{ForestTone}\textbullet\ Verification First:} Automated prepress checks and multi-round strip QA catch every print and layout defect before conference release.
+};
+
+\draw[Hairline, line width=0.45mm] (508, 1122) -- (508, 1170.5);
+
+\node[anchor=north west, inner sep=0pt, text width=298mm, align=left,
+      text=InkMute, font=\GothamBook\fontsize{20.0}{25.4}\selectfont] at (516, 1121.5) {%
+  {\GothamMed\color{InkDark}[1]} E.~Tufte, \textit{The Visual Display of Quantitative Info.}, 2001.\\
+  {\GothamMed\color{InkDark}[2]} R.~Bringhurst, \textit{Elements of Typographic Style}, 2012.\\
+  {\GothamMed\color{InkDark}[3]} T.~Tantau, \textit{The TikZ \& PGF Packages}, 2024.\\
+  {\GothamMed\color{InkDark}[4]} C.~Feuers\"anger, \textit{Manual for Package pgfplots}, 2023.\\[1.2mm]
+  {\fontsize{17.8}{21}\selectfont{\GothamMed\color{ForestTone}Install:} {\MonoFont cp -R . \textasciitilde/.agents/skills/academic-poster}}
+};
+
+\end{tikzpicture}
+\end{document}
