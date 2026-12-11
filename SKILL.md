@@ -40,21 +40,31 @@ Apply three structural rules across every archetype:
 
 ### Phase 2 — 1:1 Print-Scale Figures & Visual Grammar
 Construct standalone plots directly at the physical aspect ratio of their target frame so labels remain crisp at ~`1.00x` embedding scale. See [figure-and-vector-craft.md](references/figure-and-vector-craft.md) for exact dimensioning rules and pitfalls.
-- **Pure vector priority**: Re-plot 2D/3D curves from exact data using uniform font family and tick scale (`12–14 pt` at 1:1 A0 scale) rather than pasting downscaled screenshots. Use [extract_matlab_fig.py](scripts/extract_matlab_fig.py) when MATLAB `.fig` sources are available.
+- **Pure vector priority**: Re-plot 2D/3D curves from exact data using uniform font family and large crisp tick scale (`13.5–15.5 pt` at 1:1 A0 scale—do not fear large readable labels) rather than pasting downscaled screenshots. Use [extract_matlab_fig.py](scripts/extract_matlab_fig.py) when MATLAB `.fig` sources are available.
+- **Frame fill at 1:1 ratio**: Size every plot directly at its target frame's aspect ratio so the active plot fills `>= 92%` of its enclosing frame rather than floating as a small rectangle inside an oversized box.
 - **Unified visual grammar**: Enforce one consistent color palette, dash pattern, marker shape, and legend vocabulary across every plot, diagram, diagram arrow, and summary table.
 - **Spatial clarity in 3D**: Use back-face box grids (`3d box=background`) to prevent foreground vertical bars from slicing through plotted curves; layer front/back crossings with subtle white halos when drawing 3D schematics.
 - **High-resolution photo sourcing**: Prefer clean official product images or uncropped slides media via [extract_pptx_media.py](scripts/extract_pptx_media.py); verify clarity at actual print size and keep low-resolution photos in compact frames matching their pixel budget.
 
 **Completion gate**: Every vector plot matches its target frame aspect ratio within 10% and shares identical typography and encoding across the entire poster.
 
-### Phase 3 — Spatial Fill Balance & Micro-Typography
-Achieve >= 80% active visual fill across **every outer section box and every inner sub-card, quadrant, and footer** ("size containers from real content outward, never leave blank lower halves"):
-- Size every box, sub-card, and footer around its real content height with uniform `6–10 mm` internal margins and matching adjacent column bottoms. Whenever a box or sub-card shows `> 15 mm` or `> 20%` dead lower whitespace, fix it without filler prose using three ordered remedies: (1) tighten the box height and give freed height to 1:1 figures or tables, (2) replace vague 2-line blurbs with concrete technical checklists or exact metrics, or (3) harmonize type sizes across sibling columns.
-- Remove non-mathematical parenthetical clutter from prose, captions, table headers, and axis labels (write `Time, s` instead of `Time (s)`; reserve parentheses for mathematical function calls).
-- Wrap short inline equations and multi-part expressions in `\mbox{...}` so symbols and signs never split across lines, eliminate trailing single-word orphan lines, and apply full-row shading cleanly in tables.
+### Phase 3 — Zero-Void Spatial Fill Balance & Anti-AI Micro-Typography
+Achieve **Zero-Void / Fill-Every-Box** (`>= 88–90%` active visual fill) across **every outer section, column, footer, and inner sub-card** with `<= 10 mm` max contiguous empty lower band, `6–9 mm` uniform internal padding, and sibling columns bottom-aligned within `<= 3 mm`:
+- **Forbidden layouts**: Never leave top-half-only text cards, dead white rectangles beneath tables, figures, or lists, wide horizontal moats between sibling blocks, or small plots floating inside oversized frames.
+- **Four ordered non-fluff remedies** whenever any container shows `> 10 mm` blank void:
+  1. Enlarge body, table, and card typography and leading (`+1.5–3 pt`—do not fear large A0 text) and upscale plot tick/axis labels (`1.2–1.5x` if needed).
+  2. Re-dimension plots at `1:1` physical aspect ratio to fill `>= 92%` of their frame.
+  3. Shrink short intro, method, and footer boxes tightly around real content (`6–9 mm` bottom pad) and reallocate freed height to Results (`Results height >= Method/Equation height`).
+  4. Add concrete checkable technical specifics, empirical bounds, or full reference titles (zero fluff).
+- **Anti-AI-Punctuation & Anti-Badge Discipline**:
+  - Avoid fragmented `|` vertical-pipe and `·` middot separator chains in headers, workflow boxes, and cards; use natural human phrases and clean spacing or colons instead.
+  - Avoid awkward semicolons and em-dashes inside short poster callouts.
+  - Prefer subtle full-row shading in tables and result lists rather than per-word colored pills.
+  - Wrap full technical terms cleanly onto two lines rather than inventing cryptic ad-hoc abbreviations.
+- **Parentheses & inline math hygiene**: Remove non-mathematical parenthetical clutter from prose, captions, table headers, and axis labels (write `Time, s` instead of `Time (s)`; reserve parentheses for mathematical function calls). Wrap short inline equations and vectors in `\mbox{...}` so symbols never split across lines, and eliminate trailing single-word orphan lines.
 - Detailed typography ladders (A0/A1 font sizes) and LaTeX table traps live in [layout-and-composition.md](references/layout-and-composition.md).
 
-**Completion gate**: Every box and inner sub-card meets >= 80% fill with <= 15 mm lower whitespace, adjacent columns align within ~3 mm at their bottoms, zero trailing orphan words remain, and prose/captions/axes contain zero non-math parentheses.
+**Completion gate**: Every outer section, column, footer, and inner sub-card meets `>= 88–90%` visual fill with `<= 10 mm` lower blank void, `6–9 mm` internal padding, sibling column bottoms aligned within `<= 3 mm`, zero AI-style pipe/middot/pill clutter, zero trailing orphan words, and zero non-math parentheses.
 
 ### Phase 4 — Automated Print Gate, Multi-Angle Review & Mandatory Pixel QA
 Exit code `0` from LaTeX proves compilation only—never visual quality. Every finished poster must pass both automated checks and mandatory pixel inspection using [audit_poster_pdf.py](scripts/audit_poster_pdf.py) and [review-and-print-qa.md](references/review-and-print-qa.md):
@@ -66,10 +76,11 @@ Exit code `0` from LaTeX proves compilation only—never visual quality. Every f
      --log path/to/poster.log \
      --expected-size A0-portrait \
      --out-dir path/to/qa \
-     --check-parens
+     --check-parens \
+     --strict-whitespace
    ```
-   Hard pass requirements: single page matching target paper dimensions, `0` missing characters, `0` Overfull hboxes, 100% embedded subset fonts, `0` Type-3 bitmap fonts, and non-math parentheses resolved.
-3. **Mandatory pixel inspection**: Visually inspect the rendered full preview AND every zoomed horizontal strip PNG produced by `audit_poster_pdf.py`. Treat any `> 15 mm` or `> 20%` blank void inside an outer section, footer, or inner sub-card—as well as edge touches, cramped bridge gaps, colliding labels, or blurry figures—as a **hard pixel-QA failure** requiring another polish pass.
+   Hard pass requirements: single page matching target paper dimensions, `0` missing characters, `0` Overfull hboxes, 100% embedded subset fonts, `0` Type-3 bitmap fonts, non-math parentheses resolved, and zero contiguous interior blank bands exceeding `--max-blank-band-mm` (default `12.0 mm`; target `<= 10 mm`).
+3. **Mandatory pixel inspection**: Visually inspect the rendered full preview AND every zoomed horizontal strip PNG produced by `audit_poster_pdf.py`. Treat any `> 10 mm` blank void inside an outer section, footer, table region, or inner sub-card—as well as edge touches, cramped bridge gaps, colliding labels, AI separator clutter (`|` / `·` chains, per-word pills), or small plots floating inside oversized frames—as a **hard pixel-QA failure** requiring another polish pass.
 4. **Four-angle critique loop**: Re-examine the rendered image sequentially as (a) Visual Designer, (b) Domain Reviewer verifying equations/units/claims against source data, (c) Unattended Conference Reader at 1.5 m distance, and (d) Print/Prepress Auditor. Fix every discovered defect and re-audit until spotless.
 5. **Sequential archiving**: Store numbered iteration previews (e.g., `all-versions-png/01_v1_initial.png`, `02_v2_polished.png`) with SHA-256 checksums without overwriting prior milestones.
 

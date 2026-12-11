@@ -14,7 +14,8 @@ python3 scripts/audit_poster_pdf.py \
   --log src/Poster_A0.log \
   --expected-size A0-portrait \
   --out-dir scratch/qa-v1 \
-  --check-parens
+  --check-parens \
+  --strict-whitespace
 ```
 
 ### Hard Pass Requirements
@@ -22,7 +23,8 @@ python3 scripts/audit_poster_pdf.py \
 2. **Clean compiler log**: Zero `Missing character` warnings (verify math glyphs like `\mathbb{R}`, `\top`, bold Greek, minus signs exist in selected math font) and zero `Overfull \hbox` / `Overfull \vbox` overflows.
 3. **Prepress font hygiene**: `pdffonts` reports `yes` embedded + subset + unicode on 100% of fonts, and **zero `Type 3` bitmap fonts**.
 4. **Parentheses discipline**: Output of `--check-parens` contains only mathematical function arguments (`f(x)`, `max(a,b)`, `sat(...)`, vector indexing) and **zero** prose, caption, table-header, or axis-unit parentheses.
-5. **Reproducible fingerprint**: SHA-256 checksum recorded alongside the version preview.
+5. **Zero-Void whitespace gate**: Automated interior whitespace scan reports overall interior active coverage (`>= 88–90%` visual density at box level) and zero contiguous blank bands exceeding `--max-blank-band-mm` (default `12.0 mm`; polish target `<= 10 mm`) across full-width, left-half, and right-half interior slices; `--strict-whitespace` returns non-zero if any band fails.
+6. **Reproducible fingerprint**: SHA-256 checksum recorded alongside the version preview.
 
 ---
 
@@ -32,11 +34,11 @@ python3 scripts/audit_poster_pdf.py \
 - `full_preview.png` (max `2500 px`, suitable for overview archive)
 - `strip_01.png` ... `strip_04.png` (overlapping horizontal bands at crisp legible zoom)
 
-Inspect **every single image** directly (never guess from code coordinates). Any **empty lower region `> 15 mm` or `> 20%` inside any outer section, footer, or inner sub-card** is a **hard pixel-QA failure** on par with overlapping labels:
-- **Strip 1 (Header + Section 1)**: Title balance, venue/logo spacing, intro bottom alignment vs. right visual/contribution block (`<= 10 mm` bottom pad).
-- **Strip 2 (Method & Theory)**: Interface arrows unobstructed? Spacing below full-width bridges generous (`10–14 mm`)? Side-by-side method columns equal in baseline height and font scale (`>= 80%` fill)? Zero broken inline math or dangling orphan words? Plot ticks crisp and unclipped?
-- **Strip 3 (Experiments & Tables)**: Apparatus/setup photos paired cleanly with results? Every sub-plot and quadrant card `>= 80%` filled with no overlapping legends? Table row shading seamless (`X` column spans 100% width) with zero unintended wraps?
-- **Strip 4 (Bottom Tables + Conclusions & References)**: Bottom boundary clearance at least `13–15 mm` above physical paper edge? Footer container sized tightly around its content (`6–9 mm` bottom pad, zero dead bottom half)? Left conclusions and right references ending level?
+Inspect **every single image** directly (never guess from code coordinates). Any **empty lower region `> 10 mm` inside any outer section, column, footer, table region, or inner sub-card**—as well as AI-style `|` / `·` separator chains, per-word pill clutter, or small plots floating inside oversized frames—is a **hard pixel-QA failure** on par with overlapping labels:
+- **Strip 1 (Header + Section 1)**: Title balance, clean natural metadata without `|` / `·` pipe chains, venue/logo spacing, intro bottom alignment vs. right visual/contribution block (`6–9 mm` bottom pad, sibling columns within `<= 3 mm`).
+- **Strip 2 (Method & Theory)**: Interface arrows unobstructed? Spacing below full-width bridges generous (`10–14 mm`)? Side-by-side method columns equal in baseline height and font scale (`>= 88–90%` fill, `<= 10 mm` bottom void)? Zero broken inline math, ad-hoc abbreviations, or dangling orphan words? Plot ticks crisp (`13.5–15.5 pt`) and unclipped?
+- **Strip 3 (Experiments & Tables)**: Results height meets or exceeds Method/Equation height? Every plot fills `>= 92%` of its frame at `1:1` aspect ratio with no overlapping legends? Table row shading seamless (`X` column spans 100% width, full-row tinting rather than per-word pills) with zero dead white rectangles underneath?
+- **Strip 4 (Bottom Tables + Conclusions & References)**: Bottom boundary clearance at least `13–15 mm` above physical paper edge? Footer container sized tightly around its content (`6–9 mm` bottom pad, zero dead bottom half)? Left conclusions and right references (with full titles) ending level within `<= 3 mm`?
 
 Fix **all** visual defects found in Round 1, recompile twice, re-run `audit_poster_pdf.py`, and re-inspect before declaring done. At least **two complete render-and-inspect cycles** are expected for non-trivial posters.
 

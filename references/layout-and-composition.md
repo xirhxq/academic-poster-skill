@@ -32,13 +32,13 @@ For an **A0 Portrait** (`841 x 1189 mm`) poster viewed at `1.0–2.0 m` distance
 | Poster Main Title | `60–68 pt` Bold | `65–72 pt` | Maximum 2–3 crisp lines across full printable width |
 | Authors & Affiliations | `30–33 pt` / `19–21 pt` | `34 / 23 pt` | Superscripts clean; keep corresponding note concise |
 | Section Banner Headers | `31–34 pt` Bold | `33–36 pt` | Consistent solid bar height (`17–19 mm`) |
-| Unattended Intro / Body Prose | `23–27 pt` Regular | `28–33 pt` | Full grammatical academic sentences |
-| Dense Method / Math Explanations | `21–24 pt` Regular | `26–29 pt` | Equal font size across sibling method columns |
-| Sub-Section Titles | `24–26 pt` Bold | `26–28 pt` | Distinct dark accent hue aligned to track |
-| Tables (Headers & Data) | `20–23 pt` | `23–26 pt` | Bold best result; inline colored deltas without parens |
-| Figure Sub-Labels & Captions | `16.5–18.5 pt` | `19–21 pt` | Crisp sentence-case academic captions |
-| Plot Ticks & Axis Titles (1:1) | `12.5–14 pt` | `14–16 pt` | Designed at 1:1 physical mm so effective scale stays `~1.00x` |
-| References & Footnotes | `18.5–21 pt` | `22–29 pt` | Compact single-line entries where possible |
+| Unattended Intro / Body Prose | `24–28 pt` Regular | `29–34 pt` | Full grammatical academic sentences; never fear large A0 text |
+| Dense Method / Math Explanations | `21.5–25 pt` Regular | `26–30 pt` | Equal font size across sibling method columns |
+| Sub-Section Titles | `24–27 pt` Bold | `26–29 pt` | Distinct dark accent hue aligned to track |
+| Tables (Headers & Data) | `20.5–24 pt` | `24–27 pt` | Bold best result; full-row shading instead of per-word pills |
+| Figure Sub-Labels & Captions | `17–19 pt` | `20–22 pt` | Crisp sentence-case academic captions |
+| Plot Ticks & Axis Titles (1:1) | `13.5–15.5 pt` | `15–17 pt` | Designed at 1:1 physical mm so effective scale stays `~1.00x`; upscale `1.2–1.5x` if cramped |
+| References & Footnotes | `18.5–21.5 pt` | `22–29 pt` | Include full reference titles; compact single-line entries where possible |
 
 *Scaling note for **A1** (`594 x 841 mm`)*: scale linear coordinates by `~0.707` or reduce nominal type sizes by ~20–25% (`17–21 pt` body) while holding minimum plot tick legibility above `10 pt` at 1:1 print scale.
 
@@ -51,20 +51,37 @@ For an **A0 Portrait** (`841 x 1189 mm`) poster viewed at `1.0–2.0 m` distance
 
 ---
 
-## 4. Inside-Out Box Sizing (`>= 80%` Fill Rule)
+## 4. Zero-Void / Fill-Every-Box Sizing (`>= 88–90%` Active Fill)
 
-Size **every outer section box AND every inner sub-card, quadrant, or footer from its real content outward** rather than drawing oversized rectangles and hoping text fills them:
+Size **every outer section, column, footer, and inner sub-card from its real content outward** rather than drawing oversized rectangles and hoping text fills them. Target **`>= 88–90%` active visual fill**, **`<= 10 mm` max contiguous empty lower band** inside any container, **`6–9 mm` uniform internal padding**, and **sibling columns bottom-aligned within `<= 3 mm`**.
 
-1. **Eliminate half-empty containers (`> 15 mm` / `> 20%` void = hard fail)**: Whenever an outer section, footer, or inner sub-card has blank space below text, apply in priority order: (a) shrink the container height and reallocate saved mm to 1:1 figures or tables, (b) expand terse 2-line blurbs into concrete checkable technical criteria or verified empirical bounds (zero fluff), or (c) harmonize sibling font sizes (`21–26 pt`) across left/right columns.
-2. **Center moats inside wide flow cards**: When a flowchart card spans half the poster width, avoid placing a short left title and short right equation separated by blank whitespace; instead use a balanced two-row layout (title + spec subtitle above, full-width centered output pill below).
-3. **Cramped bridge gaps**: Reserve `10–14 mm` below prominent full-width interface bars before branching arrows split downward, preventing `+ state` labels from squishing.
-4. **Border kisses & ragged sibling bottoms**: Leave `6–10 mm` bottom padding inside every white container and `13–15 mm` outer page safety margin. Align sibling columns (`Left` vs `Right`, `Conclusions` vs `References`) to matching bottom coordinates within `~3 mm`.
+### Forbidden Spatial Anti-Patterns
+- **Top-half-only text cards** where prose or bullet lists finish halfway down a card.
+- **Dead white rectangles** beneath tables, figures, KPI strips, or reference lists.
+- **Wide horizontal moats** separating sibling blocks or left labels from right equations inside wide cards.
+- **Small plots floating inside oversized frames** (`< 92%` frame fill or mismatched aspect ratios).
+
+### Four Ordered Non-Fluff Remedies for Any `> 10 mm` Void
+Apply these strictly in order without adding filler prose:
+1. **Enlarge typography & leading (`+1.5–3 pt`)**: Do not fear large A0 body, table, or card text; simultaneously upscale plot tick and axis labels (`1.2–1.5x` if needed) so charts read effortlessly at `1.5 m`.
+2. **Re-dimension plots at `1:1` aspect ratio**: Regenerate standalone plots at exact frame dimensions so active plot content fills `>= 92%` of its enclosing frame.
+3. **Shrink tight containers & grow Results**: Tighten short intro, method, and footer boxes to `6–9 mm` bottom padding around real content and reallocate all freed vertical space to empirical Results (`Results height >= Method/Equation height`).
+4. **Add checkable technical specifics**: Replace terse blurbs with concrete bounds, experimental scopes, sample sizes, or full reference titles (zero fluff).
+
+### Structural Alignment Rules
+- **Two-row wide flow cards**: When a flowchart card spans half the poster width, avoid placing a short left title and short right equation separated by blank whitespace; use a balanced two-row layout (title + spec subtitle above, full-width centered output band below).
+- **Cramped bridge gaps**: Reserve `10–14 mm` below prominent full-width interface bars before branching arrows split downward, preventing labels from squishing.
+- **Bottom clearance & sibling alignment**: Maintain `6–9 mm` bottom padding inside every container and `13–15 mm` outer page safety margin; align adjacent column bottoms within `<= 3 mm`.
 
 ---
 
-## 5. Micro-Typography & LaTeX Table Discipline
+## 5. Anti-AI-Punctuation, Anti-Badge & LaTeX Table Discipline
 
-- **Eliminate non-math parentheses**: Replace `Time (s)` with `Time, s`; `Fig. (1)` or `(a)` with `Fig. 1`, `a.`; inline commentary `(mean ± std)` with natural clauses separated by commas or em-dashes; delta tags `(+114%)` with clean offset tags `+114%`. Reserve `(...)` strictly for mathematical function evaluation like `f(x)`, `\sat{...}{0}{1}`, `\operatorname{atan2}(y,x)`.
+- **Ban fragmented `|` and `·` separator chains**: Avoid AI-style vertical-pipe (`Tag A | Tag B | Tag C`) and middot (`Step 1 · Action · Detail`) chains in headers, workflow boxes, table subheaders, and cards. Use natural human phrases, clean spatial separation, or standard colons instead.
+- **Avoid awkward semicolons and em-dashes in short callouts**: Short poster callouts, bullets, and KPI captions read more naturally as clean single clauses or short periods rather than semicolon-chained or em-dash-broken fragments.
+- **Full-row shading over per-word colored pills**: Highlight table rows or key outcome lines with subtle full-row background tints rather than wrapping individual words in multi-colored pill badges.
+- **Wrap full technical terms**: Break long technical terms cleanly onto two lines rather than inventing cryptic ad-hoc abbreviations (`accel.`, `approx.`) to force a single line.
+- **Eliminate non-math parentheses**: Replace `Time (s)` with `Time, s`; `Fig. (1)` or `(a)` with `Fig. 1`, `a.`; inline commentary `(mean ± std)` with natural clauses; delta tags `(+114%)` with clean offset tags `+114%`. Reserve `(...)` strictly for mathematical function evaluation like `f(x)`, `\sat{...}{0}{1}`, `\operatorname{atan2}(y,x)`.
 - **Unbreakable inline math & no orphans**: Wrap compact inline definitions and vectors (`\mbox{$q_1 = ...$}`, `\mbox{$\mathbf{u} = [...]$}`) so relational operators never leave dangling hyphens at line ends; adjust phrasing by 1–2 words to remove isolated 1-word final lines.
 - **`colortbl` + `p{}` trap in LaTeX**: Never use `\textcolor{...}` inside a `\tabularx` `p{...}` column directly after vertical mode—`colortbl` inserts color specials that push cell text onto a second line. Use `l` columns with explicit `@{\hspace{...}}` spacing or wrap in `{ \color{...} ... }`.
-- **Table polish**: Use clean zero-gap rules (`\aboverulesep=0pt`, `\belowrulesep=0pt`) with generous `\arraystretch` (`1.22–1.30`) and subtle alternating full-row tinting (`WashSlate` header, pale accent tint on winning/proposed method rows).
+- **Table polish**: Use clean zero-gap rules (`\aboverulesep=0pt`, `\belowrulesep=0pt`) with generous `\arraystretch` (`1.28–1.45`) and subtle alternating full-row tinting (`WashSlate` header, pale accent tint on winning/proposed method rows).
