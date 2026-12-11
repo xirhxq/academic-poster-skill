@@ -63,7 +63,7 @@ Size **every outer section, column, footer, and inner sub-card from its real con
 
 ### Four Ordered Non-Fluff Remedies for Any `> 10 mm` Void
 Apply these strictly in order without adding filler prose:
-1. **Enlarge typography & leading (`+1.5–3 pt`)**: Do not fear large A0 body, table, or card text; simultaneously upscale plot tick and axis labels (`1.2–1.5x` if needed) so charts read effortlessly at `1.5 m`.
+1. **Enlarge typography & leading (`+1.5–3 pt`)**: Do not fear large A0 body, table, or card text; upscale text inside workflow/diagram entry boxes and KPI cards so labels fill their nodes cleanly, and simultaneously upscale plot tick and axis labels (`1.2–1.5x` if needed) so charts read effortlessly at `1.5 m`.
 2. **Re-dimension plots at `1:1` aspect ratio**: Regenerate standalone plots at exact frame dimensions so active plot content fills `>= 92%` of its enclosing frame.
 3. **Shrink tight containers & grow Results**: Tighten short intro, method, and footer boxes to `6–9 mm` bottom padding around real content and reallocate all freed vertical space to empirical Results (`Results height >= Method/Equation height`).
 4. **Add checkable technical specifics**: Replace terse blurbs with concrete bounds, experimental scopes, sample sizes, or full reference titles (zero fluff).

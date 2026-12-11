@@ -52,7 +52,7 @@ Construct standalone plots directly at the physical aspect ratio of their target
 Achieve **Zero-Void / Fill-Every-Box** (`>= 88–90%` active visual fill) across **every outer section, column, footer, and inner sub-card** with `<= 10 mm` max contiguous empty lower band, `6–9 mm` uniform internal padding, and sibling columns bottom-aligned within `<= 3 mm`:
 - **Forbidden layouts**: Never leave top-half-only text cards, dead white rectangles beneath tables, figures, or lists, wide horizontal moats between sibling blocks, or small plots floating inside oversized frames.
 - **Four ordered non-fluff remedies** whenever any container shows `> 10 mm` blank void:
-  1. Enlarge body, table, and card typography and leading (`+1.5–3 pt`—do not fear large A0 text) and upscale plot tick/axis labels (`1.2–1.5x` if needed).
+  1. Enlarge body, table, and card typography and leading (`+1.5–3 pt`—do not fear large A0 text), upscale text inside workflow/entry boxes and KPI cards so labels fill their nodes cleanly, and upscale plot tick/axis labels (`1.2–1.5x` if needed).
   2. Re-dimension plots at `1:1` physical aspect ratio to fill `>= 92%` of their frame.
   3. Shrink short intro, method, and footer boxes tightly around real content (`6–9 mm` bottom pad) and reallocate freed height to Results (`Results height >= Method/Equation height`).
   4. Add concrete checkable technical specifics, empirical bounds, or full reference titles (zero fluff).
